@@ -191,10 +191,13 @@ class Card {
     this.chars = { 400: new Set(), 700: new Set() };
     this.delays = new Set();
     this.anims = new Set();
+    // only the cards listed in config.animate loop; the others stay still, fully drawn
+    this.animated = (config.animate ?? ['header']).includes(name);
   }
   add(s) { this.parts.push(s); }
   // animation class + delay class; delays are bucketed in 20ms steps
   anim(kind, delay = 0) {
+    if (!this.animated) return '';
     this.anims.add(kind);
     const n = Math.max(0, Math.round(delay * 50));
     this.delays.add(n);

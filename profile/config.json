@@ -3,6 +3,9 @@
   "name": "ISLAM",
   "role": "Développeur web full stack qui construit des outils IA",
   "location": "Paris, France",
+  "animate": [
+    "header"
+  ],
   "photo": {
     "file": "avatar.jpg",
     "crop": {
