@@ -193,6 +193,7 @@ class Card {
     this.anims = new Set();
     // only the cards listed in config.animate loop; the others stay still, fully drawn
     this.animated = (config.animate ?? ['header']).includes(name);
+    this.extraCss = '';
   }
   add(s) { this.parts.push(s); }
   // animation class + delay class; delays are bucketed in 20ms steps
@@ -263,13 +264,14 @@ class Card {
       const slant = Math.round(H * 0.33);
       const dist = W + bw + slant;
       const peak = this.theme === 'dark' ? 0.09 : 0.5;
-      const order = ['about', 'stack', 'stats', 'languages', 'streak', 'projects', 'project-1', 'project-2', 'project-3', 'project-4', 'link-1', 'link-2', 'link-3', 'link-4', 'footer'];
+      const order = ['about', 'stack', 'terminal', 'languages', 'streak', 'projects', 'project-1', 'project-2', 'project-3', 'project-4', 'link-1', 'link-2', 'link-3', 'link-4', 'footer'];
       const delay = Math.max(0, order.indexOf(this.name)) * 0.2;
       css += `.shine{animation:kshine 7s ease-in-out ${r1(delay * 10) / 10}s infinite both}@keyframes kshine{0%{transform:translateX(0)}32%,100%{transform:translateX(${dist}px)}}`;
       shine = `<defs><linearGradient id="shg" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity="${peak}"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>` +
         `<clipPath id="shc"><rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="14"/></clipPath></defs>` +
         `<g clip-path="url(#shc)" pointer-events="none"><g transform="skewX(-18)"><rect x="${-bw}" y="0" width="${bw}" height="${H}" fill="url(#shg)" class="shine"/></g></g>`;
     }
+    css += this.extraCss;
     css += '@media (prefers-reduced-motion:reduce){*{animation:none!important}.shine{display:none}}';
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${this.width}" height="${this.height}" viewBox="0 0 ${this.width} ${this.height}" role="img" aria-label="${esc(this.title)}">` +
       `<title>${esc(this.title)}</title><style>${css}</style>` +
@@ -425,6 +427,53 @@ function stack(theme) {
     c.text(x + tw / 2, y + 96, tool.name, { size: 15, weight: 700, anchor: 'middle' });
     c.add('</g>');
   });
+  return c;
+}
+
+// hacker terminal: random-looking code scrolling up forever, nothing disappears
+function terminal(theme) {
+  const c = new Card('terminal', HALF, 380, theme, 'Terminal : du code qui défile en continu');
+  const t = c.t;
+  c.prompt(32, 52, './decrypt --live');
+  // blinking status dot + label, top right
+  c.add(`<circle cx="${HALF - 120}" cy="46" r="5" fill="${ACCENT}" class="live"/>`);
+  c.text(HALF - 108, 51, 'EN DIRECT', { size: 12, weight: 700, fill: ACCENT });
+  const rand = rng(1337);
+  const hex = (n) => Array.from({ length: n }, () => '0123456789abcdef'[Math.floor(rand() * 16)]).join('');
+  const pick = (a) => a[Math.floor(rand() * a.length)];
+  const ops = ['mov', 'xor', 'push', 'pop', 'call', 'jmp', 'lea', 'cmp', 'and', 'shl'];
+  const regs = ['eax', 'ebx', 'ecx', 'edx', 'rsi', 'rdi', 'r8', 'r12'];
+  const words = ['payload', 'cipher', 'token', 'buffer', 'socket', 'kernel', 'handshake', 'proxy', 'shard', 'vector'];
+  const kinds = [
+    () => [`0x${hex(8)}  ${pick(ops).padEnd(5)}${pick(regs)}, 0x${hex(4)}`, 2],
+    () => [Array.from({ length: 10 }, () => hex(2)).join(' '), 1],
+    () => [`> decrypt ${pick(words)} [${hex(4)}] ... OK`, 3],
+    () => [`fn ${pick(words)}_${hex(3)}() { return 0x${hex(4)} ^ k; }`, 2],
+    () => [`[${String(Math.floor(rand() * 24)).padStart(2, '0')}:${String(Math.floor(rand() * 60)).padStart(2, '0')}:${String(Math.floor(rand() * 60)).padStart(2, '0')}] port ${Math.floor(rand() * 9000) + 1000} ouvert`, 1],
+    () => [`sha256 ${hex(24)}...`, 1],
+    () => [`import { ${pick(words)} } from './${pick(words)}'`, 2],
+    () => [`while (${pick(regs)} != 0x${hex(2)}) ${pick(regs)} <<= 1;`, 2],
+  ];
+  const lines = [];
+  for (let i = 0; i < 36; i++) {
+    if (i % 12 === 11) lines.push(['>>> ACCÈS AUTORISÉ', 4]);
+    else lines.push(pick(kinds)());
+  }
+  const lh = 19, top = 74, bottom = 352;
+  const block = lines.length * lh;
+  const shade = (k) => (k === 4 ? ACCENT : k === 3 ? t.ramp[4] : k === 2 ? t.ramp[3] : t.muted);
+  c.add(`<defs><clipPath id="tw"><rect x="20" y="${top}" width="${HALF - 40}" height="${bottom - top}"/></clipPath>` +
+    `<linearGradient id="fadeT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${t.card}"/><stop offset="1" stop-color="${t.card}" stop-opacity="0"/></linearGradient>` +
+    `<linearGradient id="fadeB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${t.card}" stop-opacity="0"/><stop offset="1" stop-color="${t.card}"/></linearGradient></defs>`);
+  c.add(`<g clip-path="url(#tw)"><g class="scrollup">`);
+  for (const copy of [0, 1]) {
+    lines.forEach(([txt, k], i) => c.text(32, top + 14 + i * lh + copy * block, txt, { size: 13, weight: k === 4 ? 700 : 400, fill: shade(k) }));
+  }
+  c.add('</g></g>');
+  c.add(`<rect x="20" y="${top}" width="${HALF - 40}" height="34" fill="url(#fadeT)"/>`);
+  c.add(`<rect x="20" y="${bottom - 34}" width="${HALF - 40}" height="34" fill="url(#fadeB)"/>`);
+  c.extraCss += `.scrollup{animation:kscroll ${Math.round(block / 30)}s linear infinite}@keyframes kscroll{from{transform:translateY(0)}to{transform:translateY(-${block}px)}}` +
+    `.live{animation:klive 1.4s ease-in-out infinite}@keyframes klive{0%,100%{opacity:1}50%{opacity:.25}}`;
   return c;
 }
 
@@ -640,7 +689,7 @@ function layout(cards, prefix) {
   for (let i = 0; i < P.length; i += 2) pairs.push(`<p align="center">\n${P.slice(i, i + 2).join('\n')}\n</p>`);
   return [
     full('header'), full('about'), full('stack'),
-    `<p align="center">\n${picture('stats', alt('stats'), '49%', prefix)}\n${picture('languages', alt('languages'), '49%', prefix)}\n</p>`,
+    `<p align="center">\n${picture('terminal', alt('terminal'), '49%', prefix)}\n${picture('languages', alt('languages'), '49%', prefix)}\n</p>`,
     full('streak'), full('projects'), ...pairs,
     `<p align="center">\n${L.join('\n')}\n</p>`,
     full('footer'),
@@ -657,7 +706,7 @@ const lightCards = [];
 for (const theme of ['light', 'dark']) {
   ACCENT = THEMES[theme].accent;
   const cards = [
-    await header(theme, photo), about(theme), stack(theme), stats(theme, data), languages(theme, data),
+    await header(theme, photo), about(theme), stack(theme), terminal(theme), languages(theme, data),
     streak(theme, data), projectsHeading(theme),
     ...config.projects.slice(0, 4).map((p, i) => project(theme, p, i)),
     ...config.links.slice(0, 4).map((l, i) => link(theme, l, i)),
