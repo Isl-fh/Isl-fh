@@ -1,0 +1,22 @@
+{
+  "name": "isl-fh-profile",
+  "version": "1.0.0",
+  "description": "GitHub profile README built from animated contribution squares",
+  "scripts": {
+    "fetch": "node profile/fetch.mjs",
+    "render": "node profile/render.mjs",
+    "preview": "node profile/preview.mjs",
+    "check": "node profile/check.mjs"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "@fontsource/jetbrains-mono": "5.3.1",
+    "sharp": "0.35.6",
+    "simple-icons": "16.41.0",
+    "subset-font": "2.10.0"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  }
+}

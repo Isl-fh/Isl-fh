@@ -1,0 +1,72 @@
+{
+  "username": "Isl-fh",
+  "name": "ISLAM",
+  "role": "Développeur web full stack qui construit des outils IA",
+  "location": "Paris, France",
+  "photo": {
+    "file": "avatar.jpg",
+    "crop": null,
+    "background": "auto",
+    "backgroundTolerance": 0.16
+  },
+  "about": [
+    { "message": "build: AI Viral Factory, une usine à vidéos courtes pilotée par l'IA", "date": "aujourd'hui" },
+    { "message": "learn: Docker, Cloudflare et le déploiement de mes apps", "date": "cette semaine" },
+    { "message": "ship: fh-portes.com et des sites pour commerçants", "date": "le mois dernier" },
+    { "message": "init: premiers commits sur GitHub", "date": "oct. 2026" }
+  ],
+  "stack": [
+    { "name": "Python", "icon": "python" },
+    { "name": "FastAPI", "icon": "fastapi" },
+    { "name": "Next.js", "icon": "nextdotjs" },
+    { "name": "React", "icon": "react" },
+    { "name": "TypeScript", "icon": "typescript" },
+    { "name": "JavaScript", "icon": "javascript" },
+    { "name": "HTML5", "icon": "html5" },
+    { "name": "CSS", "icon": "css" },
+    { "name": "Node.js", "icon": "nodedotjs" },
+    { "name": "SQLite", "icon": "sqlite" },
+    { "name": "Firebase", "icon": "firebase" },
+    { "name": "Docker", "icon": "docker" },
+    { "name": "FFmpeg", "icon": "ffmpeg" },
+    { "name": "Cloudflare", "icon": "cloudflare" },
+    { "name": "Git", "icon": "git" },
+    { "name": "Linux", "icon": "linux" }
+  ],
+  "projects": [
+    {
+      "name": "fahima-portes",
+      "url": "https://github.com/Isl-fh/fahima-portes",
+      "description": "Site catalogue de portes avec espace admin, en ligne sur fh-portes.com.",
+      "language": "JavaScript",
+      "tags": ["e-commerce", "Firebase", "SEO"]
+    },
+    {
+      "name": "portfolio-islam-fahima",
+      "url": "https://github.com/Isl-fh/portfolio-islam-fahima",
+      "description": "Mon portfolio : mes projets, mon parcours et comment me contacter.",
+      "language": "HTML",
+      "tags": ["portfolio", "GitHub Pages"]
+    },
+    {
+      "name": "STAR-MENUISERIES",
+      "url": "https://github.com/Isl-fh/STAR-MENUISERIES",
+      "description": "Site vitrine d'un menuisier, avec un catalogue pièce par pièce et de la 3D.",
+      "language": "HTML",
+      "tags": ["vitrine", "3D", "commande"]
+    },
+    {
+      "name": "Linux",
+      "url": "https://github.com/Isl-fh/Linux",
+      "description": "Mes notes et exercices pour apprendre Linux et le terminal.",
+      "language": "Markdown",
+      "tags": ["apprentissage", "terminal"]
+    }
+  ],
+  "links": [
+    { "label": "GitHub", "handle": "@Isl-fh", "url": "https://github.com/Isl-fh", "icon": "github" },
+    { "label": "Portfolio", "handle": "isl-fh.github.io", "url": "https://isl-fh.github.io/portfolio-islam-fahima/", "icon": "globe" },
+    { "label": "Instagram", "handle": "@is.l93_", "url": "https://www.instagram.com/is.l93_/", "icon": "instagram" },
+    { "label": "LinkedIn", "handle": "islam-fahima-93z", "url": "https://www.linkedin.com/in/islam-fahima-93z/", "icon": "linkedin" }
+  ]
+}
