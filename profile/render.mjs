@@ -430,35 +430,34 @@ function stack(theme) {
   return c;
 }
 
-// hacker terminal: random-looking code scrolling up forever, nothing disappears
+// hacker terminal: the classic commands of the hacker world, scrolling up forever
 function terminal(theme) {
-  const c = new Card('terminal', HALF, 380, theme, 'Terminal : du code qui défile en continu');
+  const c = new Card('terminal', HALF, 380, theme, 'Terminal : les commandes de base du monde des hackers');
   const t = c.t;
-  c.prompt(32, 52, './decrypt --live');
+  c.prompt(32, 52, 'sudo ./terminal --live');
   // blinking status dot + label, top right
   c.add(`<circle cx="${HALF - 120}" cy="46" r="5" fill="${ACCENT}" class="live"/>`);
   c.text(HALF - 108, 51, 'EN DIRECT', { size: 12, weight: 700, fill: ACCENT });
-  const rand = rng(1337);
-  const hex = (n) => Array.from({ length: n }, () => '0123456789abcdef'[Math.floor(rand() * 16)]).join('');
-  const pick = (a) => a[Math.floor(rand() * a.length)];
-  const ops = ['mov', 'xor', 'push', 'pop', 'call', 'jmp', 'lea', 'cmp', 'and', 'shl'];
-  const regs = ['eax', 'ebx', 'ecx', 'edx', 'rsi', 'rdi', 'r8', 'r12'];
-  const words = ['payload', 'cipher', 'token', 'buffer', 'socket', 'kernel', 'handshake', 'proxy', 'shard', 'vector'];
-  const kinds = [
-    () => [`0x${hex(8)}  ${pick(ops).padEnd(5)}${pick(regs)}, 0x${hex(4)}`, 2],
-    () => [Array.from({ length: 10 }, () => hex(2)).join(' '), 1],
-    () => [`> decrypt ${pick(words)} [${hex(4)}] ... OK`, 3],
-    () => [`fn ${pick(words)}_${hex(3)}() { return 0x${hex(4)} ^ k; }`, 2],
-    () => [`[${String(Math.floor(rand() * 24)).padStart(2, '0')}:${String(Math.floor(rand() * 60)).padStart(2, '0')}:${String(Math.floor(rand() * 60)).padStart(2, '0')}] port ${Math.floor(rand() * 9000) + 1000} ouvert`, 1],
-    () => [`sha256 ${hex(24)}...`, 1],
-    () => [`import { ${pick(words)} } from './${pick(words)}'`, 2],
-    () => [`while (${pick(regs)} != 0x${hex(2)}) ${pick(regs)} <<= 1;`, 2],
+  // 3 = command, 1 = output, 2 = highlighted output, 4 = accent
+  const P = 'root@islam:~# ';
+  const lines = [
+    [P + 'whoami', 3], ['root', 2],
+    [P + 'uname -a', 3], ['Linux islam 6.8.0 x86_64 GNU/Linux', 1],
+    [P + 'ifconfig eth0', 3], ['inet 192.168.1.42  netmask 255.255.255.0', 1],
+    [P + 'ping -c 2 192.168.1.1', 3], ['64 bytes from 192.168.1.1: ttl=64 time=1.2 ms', 1],
+    [P + 'nmap -sV 192.168.1.1', 3], ['22/tcp   open  ssh     OpenSSH 9.6', 2], ['80/tcp   open  http    nginx 1.24', 2], ['443/tcp  open  https', 2],
+    [P + 'netstat -tulpn', 3], ['tcp  0.0.0.0:22   LISTEN  812/sshd', 1],
+    [P + 'ssh admin@192.168.1.1', 3], ['admin@192.168.1.1: connexion établie', 2],
+    [P + 'ls -la /var/log', 3], ['-rw-r----- 1 root adm  auth.log', 1],
+    [P + 'grep "Failed" /var/log/auth.log | wc -l', 3], ['0', 2],
+    [P + 'cat /etc/passwd | head -1', 3], ['root:x:0:0:root:/root:/bin/bash', 1],
+    [P + 'chmod 600 ~/.ssh/id_ed25519', 3],
+    [P + 'openssl rand -hex 16', 3], ['9f2c4e7a1b8d03f6c5e2a7d4b19e0c83', 1],
+    [P + 'sha256sum script.sh', 3], ['3a7bd3e2360a3d29eea436fcfb7e44c7  script.sh', 1],
+    [P + 'curl -I https://github.com', 3], ['HTTP/2 200', 2],
+    [P + 'ps aux | grep python', 3], ['islam  2048  0.3  python3 app.py', 1],
+    ['>>> ACCÈS AUTORISÉ', 4],
   ];
-  const lines = [];
-  for (let i = 0; i < 36; i++) {
-    if (i % 12 === 11) lines.push(['>>> ACCÈS AUTORISÉ', 4]);
-    else lines.push(pick(kinds)());
-  }
   const lh = 19, top = 74, bottom = 352;
   const block = lines.length * lh;
   const shade = (k) => (k === 4 ? ACCENT : k === 3 ? t.ramp[4] : k === 2 ? t.ramp[3] : t.muted);
