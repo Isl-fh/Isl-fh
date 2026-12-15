@@ -255,11 +255,26 @@ class Card {
     }
     css += '.rnd,.sweep{opacity:0}';
     for (const n of [...this.delays].sort((a, b) => a - b)) css += `.d${n}{animation-delay:${r1(n / 50 * 100) / 100}s}`;
-    css += '@media (prefers-reduced-motion:reduce){*{animation:none!important}}';
+    // still cards: a soft light band glides left to right, nothing disappears
+    let shine = '';
+    if (!this.animated && config.shine !== false) {
+      const W = this.width, H = this.height;
+      const bw = Math.max(140, Math.round(W * 0.3));
+      const slant = Math.round(H * 0.33);
+      const dist = W + bw + slant;
+      const peak = this.theme === 'dark' ? 0.09 : 0.5;
+      const order = ['about', 'stack', 'stats', 'languages', 'streak', 'projects', 'project-1', 'project-2', 'project-3', 'project-4', 'link-1', 'link-2', 'link-3', 'link-4', 'footer'];
+      const delay = Math.max(0, order.indexOf(this.name)) * 0.2;
+      css += `.shine{animation:kshine 7s ease-in-out ${r1(delay * 10) / 10}s infinite both}@keyframes kshine{0%{transform:translateX(0)}32%,100%{transform:translateX(${dist}px)}}`;
+      shine = `<defs><linearGradient id="shg" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity="${peak}"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>` +
+        `<clipPath id="shc"><rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="14"/></clipPath></defs>` +
+        `<g clip-path="url(#shc)" pointer-events="none"><g transform="skewX(-18)"><rect x="${-bw}" y="0" width="${bw}" height="${H}" fill="url(#shg)" class="shine"/></g></g>`;
+    }
+    css += '@media (prefers-reduced-motion:reduce){*{animation:none!important}.shine{display:none}}';
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${this.width}" height="${this.height}" viewBox="0 0 ${this.width} ${this.height}" role="img" aria-label="${esc(this.title)}">` +
       `<title>${esc(this.title)}</title><style>${css}</style>` +
       `<rect x="1" y="1" width="${this.width - 2}" height="${this.height - 2}" rx="14" fill="${t.card}" stroke="${t.border}" stroke-width="2"/>` +
-      this.parts.join('') + '</svg>';
+      this.parts.join('') + shine + '</svg>';
   }
 }
 
