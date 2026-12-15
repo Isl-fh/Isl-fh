@@ -7,11 +7,11 @@
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><img src="profile/cards/stack-light.svg" width="100%" alt="Stack : Python, FastAPI, Next.js, React, TypeScript, JavaScript, HTML5, CSS, Node.js, SQLite, Firebase, Docker, FFmpeg, Cloudflare, Git, Linux"></picture></p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="Stats GitHub : 26 Commits, 2 PRs, 0 Issues, 1 Étoiles, 5 Repos"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="Stats GitHub : 27 Commits, 2 PRs, 0 Issues, 1 Étoiles, 5 Repos"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Langages : JavaScript 46%, HTML 36%, CSS 18%"></picture>
 </p>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Contributions : 46 cette année, série actuelle 1 jours, plus longue série 3 jours"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Contributions : 47 cette année, série actuelle 1 jours, plus longue série 3 jours"></picture></p>
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg"><img src="profile/cards/projects-light.svg" width="100%" alt="Projets : fahima-portes, portfolio-islam-fahima, STAR-MENUISERIES, Linux"></picture></p>
 
