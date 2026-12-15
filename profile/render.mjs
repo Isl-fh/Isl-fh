@@ -20,15 +20,15 @@ const config = JSON.parse(await readFile(join(here, 'config.json'), 'utf8'));
 // ---------------------------------------------------------------- theme
 const THEMES = {
   light: {
-    card: '#FBF3EC', border: '#EAD3CC', text: '#1E0B0C', muted: '#7A5E5A',
-    ramp: ['#F1E2DD', '#F7C6BF', '#F08A80', '#E1141A', '#9A0B10'],
+    card: '#F4FAF5', border: '#D3E8D8', text: '#0B1E10', muted: '#5A7A62', accent: '#1A7F37',
+    ramp: ['#E3EFE6', '#9BE9A8', '#40C463', '#30A14E', '#216E39'],
   },
   dark: {
-    card: '#140A0B', border: '#2E1A1C', text: '#FBF3EC', muted: '#A98F8B',
-    ramp: ['#24100F', '#5A0D12', '#9A1218', '#E1141A', '#FF5A5E'],
+    card: '#0B140D', border: '#1C3022', text: '#EEF8F0', muted: '#8FA996', accent: '#39D353',
+    ramp: ['#132118', '#0E4429', '#006D32', '#26A641', '#39D353'],
   },
 };
-const ACCENT = '#E1141A';
+let ACCENT = THEMES.light.accent; // set per theme while drawing
 const CYCLE = 12; // seconds per build / hold / clear loop
 const FULL = 1280;
 const HALF = 630;
@@ -637,6 +637,7 @@ for (const f of await readdir(cardsDir)) if (f.endsWith('.svg')) await rm(join(c
 
 const lightCards = [];
 for (const theme of ['light', 'dark']) {
+  ACCENT = THEMES[theme].accent;
   const cards = [
     await header(theme, photo), about(theme), stack(theme), stats(theme, data), languages(theme, data),
     streak(theme, data), projectsHeading(theme),
