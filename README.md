@@ -11,7 +11,7 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Langages : JavaScript 47%, HTML 35%, CSS 18%"></picture>
 </p>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Contributions : 51 cette année, série actuelle 1 jours, plus longue série 3 jours"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Contributions : 51 cette année, série actuelle 0 jours, plus longue série 3 jours"></picture></p>
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg"><img src="profile/cards/projects-light.svg" width="100%" alt="Projets : fahima-portes, portfolio-islam-fahima, STAR-MENUISERIES, Linux"></picture></p>
 
